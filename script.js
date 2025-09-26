@@ -84,14 +84,14 @@ function operate(operator, num1, num2) {
 }
 
 function modifyInput(digit) {
-  let lastDigit = calculatorInput.placeholder.slice(-1);
+  let lastChar = calculatorInput.placeholder.split(" ").join("").slice(-1);
 
   switch (true) {
     case ["+", "-", "*", "/", ")"].includes(digit) &&
-      ["+", "-", "*", "/"].includes(lastDigit):
+      ["+", "-", "*", "/"].includes(lastChar):
       return;
 
-    case digit === ")" && lastDigit !== "(":
+    case digit === ")" && lastChar !== "(":
       return;
 
     case calculatorInput.placeholder === "0" &&
@@ -99,7 +99,9 @@ function modifyInput(digit) {
       return;
   }
 
-  if (calculatorInput.placeholder === "0" && digit !== ".") {
+  if (["+", "-", "*", "/"].includes(digit)) {
+    calculatorInput.placeholder += " " + digit + " ";
+  } else if (calculatorInput.placeholder === "0" && digit !== ".") {
     calculatorInput.placeholder = "";
     calculatorInput.placeholder += digit;
   } else {
