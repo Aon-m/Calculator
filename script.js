@@ -61,7 +61,6 @@ let calculatorResult = null,
   num2 = null,
   operator = null,
   newOperator = null,
-  clickedOperator = 0,
   autoCalculated = false;
 
 function add(num1, num2) {
@@ -94,7 +93,7 @@ function operate(operator, num1, num2) {
 }
 
 function clearInput() {
-  calculatorInput.placeholder = "0";
+  calculatorInput.value = "0";
 
   calculatorResult = null;
   num1 = null;
@@ -109,7 +108,7 @@ function clearOutput() {
 }
 
 function calculate() {
-  sparse(calculatorInput.placeholder);
+  sparse(calculatorInput.value);
 
   if (num1 === null || num2 === null) return;
 
@@ -122,7 +121,7 @@ function calculate() {
 function autoCalculate() {
   autoCalculated = true;
 
-  sparse(calculatorInput.placeholder);
+  sparse(calculatorInput.value);
 
   if (num2 === null) return;
 
@@ -130,7 +129,7 @@ function autoCalculate() {
 }
 
 function modifyInput(digit) {
-  let lastChar = calculatorInput.placeholder.split(" ").join("").slice(-1);
+  let lastChar = calculatorInput.value.split(" ").join("").slice(-1);
 
   switch (true) {
     case ["+", "-", "*", "/", ")"].includes(digit) &&
@@ -140,24 +139,22 @@ function modifyInput(digit) {
     case digit === ")" && lastChar !== "(":
       return;
 
-    case calculatorInput.placeholder === "0" &&
+    case calculatorInput.value === "0" &&
       [")", "+", "-", "*", "/"].includes(digit):
       return;
   }
 
   switch (true) {
     case ["+", "-", "*", "/"].includes(digit):
-      calculatorInput.placeholder += " " + digit + " ";
+      calculatorInput.value += " " + digit + " ";
 
       break;
-    case calculatorInput.placeholder === "0" && digit !== ".":
-      calculatorInput.placeholder = "";
-      calculatorInput.placeholder += digit;
-
+    case calculatorInput.value === "0" && digit !== ".":
+      calculatorInput.value = "";
+      calculatorInput.value += digit;
       break;
-
     default:
-      calculatorInput.placeholder += digit;
+      calculatorInput.value += digit;
   }
 }
 
@@ -185,14 +182,11 @@ function updateInput() {
   num2 = null;
 
   if (autoCalculated === true && newOperator !== null) {
-    calculatorInput.placeholder = num1 + " " + newOperator + " ";
+    calculatorInput.value = num1 + " " + newOperator + " ";
 
     newOperator = null;
-
-    autoCalculated = false;
-  } else {
-    calculatorInput.placeholder = num1;
   }
 
+  autoCalculated = false;
   operator = null;
 }
