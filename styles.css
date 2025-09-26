@@ -55,12 +55,27 @@ body {
 
   padding: 0.5rem;
 
-  font-size: clamp(1rem, calc(1rem + 1vw), 1.5rem);
   text-align: right;
 }
 
-input:focus {
+.calculator__input {
+  background: none;
+  border: none;
+
+  font-size: clamp(1rem, calc(1rem + 1vw), 1.5rem);
+  text-align: right;
+
+  cursor: auto;
+}
+
+.calculator__input:focus {
   outline: none;
+}
+
+.calculator__output {
+  font-size: clamp(1.2rem, calc(1rem + 2vw), 2rem);
+  text-align: right;
+  color: var(--color-accent-secondary);
 }
 
 .calculator__buttons {

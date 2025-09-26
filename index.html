@@ -11,12 +11,15 @@
   <body>
     <article>
       <div class="calculator">
-        <input
-          type="text"
-          class="calculator__screen"
-          readonly
-          placeholder="0"
-        />
+        <div class="calculator__screen">
+          <input
+            type="text"
+            class="calculator__input"
+            readonly
+            placeholder="0"
+          />
+          <div class="calculator__output"></div>
+        </div>
 
         <div class="calculator__buttons">
           <button class="calculator__button">C</button>
