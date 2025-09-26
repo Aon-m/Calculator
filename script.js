@@ -50,7 +50,10 @@ equalButton.addEventListener("click", displayOutput);
 clearButton.addEventListener("click", clearInput);
 clearButton.addEventListener("dblclick", clearOutput);
 
-let calculatorResult = null;
+let calculatorResult = null,
+  digit1 = null,
+  digit2 = null,
+  symbol = null;
 
 function add(num1, num2) {
   return num1 + num2;
@@ -83,30 +86,18 @@ function operate(operator, num1, num2) {
 function modifyInput(digit) {
   let lastDigit = calculatorInput.placeholder.slice(-1);
 
-  if (
-    (digit === "+" ||
-      digit === "-" ||
-      digit === "*" ||
-      digit === "/" ||
-      digit === ")") &&
-    (lastDigit === "+" ||
-      lastDigit === "-" ||
-      lastDigit === "*" ||
-      lastDigit === "/")
-  )
-    return;
+  switch (true) {
+    case ["+", "-", "*", "/", ")"].includes(digit) &&
+      ["+", "-", "*", "/"].includes(lastDigit):
+      return;
 
-  if (digit === ")" && lastDigit !== "(") return;
+    case digit === ")" && lastDigit !== "(":
+      return;
 
-  if (
-    calculatorInput.placeholder === "0" &&
-    (digit === "+" ||
-      digit === "-" ||
-      digit === "*" ||
-      digit === "/" ||
-      digit === ")")
-  )
-    return;
+    case calculatorInput.placeholder === "0" &&
+      [")", "+", "-", "*", "/"].includes(digit):
+      return;
+  }
 
   if (calculatorInput.placeholder === "0" && digit !== ".") {
     calculatorInput.placeholder = "";
