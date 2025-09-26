@@ -40,20 +40,27 @@ decimalButton.addEventListener("click", () => modifyInput("."));
 
 bracketLeftButton.addEventListener("click", () => modifyInput("("));
 bracketRightButton.addEventListener("click", () => modifyInput(")"));
+
 addButton.addEventListener("click", () => modifyInput("+"));
 subtractButton.addEventListener("click", () => modifyInput("-"));
 multiplyButton.addEventListener("click", () => modifyInput("*"));
 divideButton.addEventListener("click", () => modifyInput("/"));
 
-equalButton.addEventListener("click", displayOutput);
+addButton.addEventListener("click", autoCalculate);
+subtractButton.addEventListener("click", autoCalculate);
+multiplyButton.addEventListener("click", autoCalculate);
+divideButton.addEventListener("click", autoCalculate);
+
+equalButton.addEventListener("click", calculate);
 
 clearButton.addEventListener("click", clearInput);
 clearButton.addEventListener("dblclick", clearOutput);
 
 let calculatorResult = null,
-  digit1 = null,
-  digit2 = null,
-  symbol = null;
+  num1 = null,
+  num2 = null,
+  operator = null,
+  clickedOperator = 0;
 
 function add(num1, num2) {
   return num1 + num2;
@@ -72,15 +79,50 @@ function divide(num1, num2) {
 }
 
 function operate(operator, num1, num2) {
-  if (operator === "+") {
-    return add(num1, num2);
-  } else if (operator === "-") {
-    return subtract(num1, num2);
-  } else if (operator === "*") {
-    return multiply(num1, num2);
-  } else if (operator === "/") {
-    return divide(num1, num2);
+  switch (operator) {
+    case "+":
+      return add(num1, num2);
+    case "-":
+      return subtract(num1, num2);
+    case "*":
+      return multiply(num1, num2);
+    case "/":
+      return divide(num1, num2);
   }
+}
+
+function clearInput() {
+  calculatorInput.placeholder = "0";
+
+  calculatorResult = null;
+  num1 = null;
+  num2 = null;
+  operator = null;
+
+  clickedOperator = 0;
+}
+
+function clearOutput() {
+  calculatorOutput.textContent = "";
+}
+
+function calculate() {
+  sparse(calculatorInput.placeholder);
+
+  if (num1 === null || num2 === null) return;
+
+  calculatorResult = operate(operator, num1, num2);
+  calculatorOutput.textContent = calculatorResult;
+
+  updateInput();
+}
+
+function autoCalculate() {
+  sparse(calculatorInput.placeholder);
+
+  if (num2 === null) return;
+
+  calculate();
 }
 
 function modifyInput(digit) {
@@ -99,26 +141,52 @@ function modifyInput(digit) {
       return;
   }
 
-  if (["+", "-", "*", "/"].includes(digit)) {
-    calculatorInput.placeholder += " " + digit + " ";
-  } else if (calculatorInput.placeholder === "0" && digit !== ".") {
-    calculatorInput.placeholder = "";
-    calculatorInput.placeholder += digit;
-  } else {
-    calculatorInput.placeholder += digit;
+  switch (true) {
+    case ["+", "-", "*", "/"].includes(digit):
+      calculatorInput.placeholder += " " + digit + " ";
+
+      if (!isNaN(parseFloat(lastChar))) {
+        clickedOperator += 1;
+      }
+      break;
+    case calculatorInput.placeholder === "0" && digit !== ".":
+      calculatorInput.placeholder = "";
+      calculatorInput.placeholder += digit;
+      break;
+    case num1 === calculatorResult && num1 !== null:
+      calculatorInput.placeholder = "";
+      calculatorInput.placeholder += digit;
+
+      clickedOperator = 0;
+      updateInput();
+      break;
+    default:
+      calculatorInput.placeholder += digit;
   }
 
-  calculatorResult = calculatorInput.placeholder;
+  updateInput();
 }
 
-function clearInput() {
-  calculatorInput.placeholder = "0";
+function sparse(string) {
+  let arr = string.split(" ").filter((filtered) => filtered !== "");
+  if (arr.length === 3) {
+    num1 = parseFloat(arr[0]);
+    num2 = parseFloat(arr[2]);
+    operator = arr[1];
+  } else {
+    num2 = null;
+  }
 }
 
-function displayOutput() {
-  calculatorOutput.textContent = calculatorResult;
-}
+function updateInput() {
+  num1 = calculatorResult;
+  num2 = null;
+  operator = null;
 
-function clearOutput() {
-  calculatorOutput.textContent = "";
+  if (clickedOperator >= 2 && num1 !== null) {
+    calculatorInput.placeholder = num1;
+  } else if (clickedOperator === 0) {
+    num1 = null;
+    calculatorResult = null;
+  }
 }
