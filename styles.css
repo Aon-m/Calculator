@@ -1,5 +1,5 @@
 :root {
-  --color-primary: hsl(210, 29%, 24%);
+  --color-primary: hsl(0, 0%, 16%);
   --color-secondary: hsl(206, 24%, 87%);
   --color-accent-primary: hsl(37, 100%, 54%);
   --color-accent-secondary: hsl(6, 78%, 57%);
@@ -73,6 +73,7 @@ input:focus {
   background: var(--color-accent-primary);
   border: none;
   border-radius: 50%;
+  box-shadow: 2px 2px 5px var(--color-box-shadow);
 
   color: var(--color-secondary);
   padding: 1rem;
