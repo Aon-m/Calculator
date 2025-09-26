@@ -145,48 +145,39 @@ function modifyInput(digit) {
     case ["+", "-", "*", "/"].includes(digit):
       calculatorInput.placeholder += " " + digit + " ";
 
-      if (!isNaN(parseFloat(lastChar))) {
-        clickedOperator += 1;
-      }
       break;
     case calculatorInput.placeholder === "0" && digit !== ".":
       calculatorInput.placeholder = "";
       calculatorInput.placeholder += digit;
-      break;
-    case num1 === calculatorResult && num1 !== null:
-      calculatorInput.placeholder = "";
-      calculatorInput.placeholder += digit;
 
-      clickedOperator = 0;
-      updateInput();
       break;
+
     default:
       calculatorInput.placeholder += digit;
   }
-
-  updateInput();
 }
 
 function sparse(string) {
   let arr = string.split(" ").filter((filtered) => filtered !== "");
+
   if (arr.length === 3) {
     num1 = parseFloat(arr[0]);
     num2 = parseFloat(arr[2]);
     operator = arr[1];
+  } else if (arr.length > 3) {
+    num1 = parseFloat(arr[0]);
+    num2 = parseFloat(arr[2]);
+    operator = arr[3];
   } else {
     num2 = null;
   }
 }
 
 function updateInput() {
+  if (num1 === null) return;
+
   num1 = calculatorResult;
   num2 = null;
-  operator = null;
 
-  if (clickedOperator >= 2 && num1 !== null) {
-    calculatorInput.placeholder = num1;
-  } else if (clickedOperator === 0) {
-    num1 = null;
-    calculatorResult = null;
-  }
+  calculatorInput.placeholder = num1 + " " + operator + " ";
 }
