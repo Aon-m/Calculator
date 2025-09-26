@@ -60,7 +60,9 @@ let calculatorResult = null,
   num1 = null,
   num2 = null,
   operator = null,
-  clickedOperator = 0;
+  newOperator = null,
+  clickedOperator = 0,
+  autoCalculated = false;
 
 function add(num1, num2) {
   return num1 + num2;
@@ -118,6 +120,8 @@ function calculate() {
 }
 
 function autoCalculate() {
+  autoCalculated = true;
+
   sparse(calculatorInput.placeholder);
 
   if (num2 === null) return;
@@ -167,7 +171,8 @@ function sparse(string) {
   } else if (arr.length > 3) {
     num1 = parseFloat(arr[0]);
     num2 = parseFloat(arr[2]);
-    operator = arr[3];
+    operator = arr[1];
+    newOperator = arr[3];
   } else {
     num2 = null;
   }
@@ -179,5 +184,15 @@ function updateInput() {
   num1 = calculatorResult;
   num2 = null;
 
-  calculatorInput.placeholder = num1 + " " + operator + " ";
+  if (autoCalculated === true && newOperator !== null) {
+    calculatorInput.placeholder = num1 + " " + newOperator + " ";
+
+    newOperator = null;
+
+    autoCalculated = false;
+  } else {
+    calculatorInput.placeholder = num1;
+  }
+
+  operator = null;
 }
