@@ -1,21 +1,27 @@
-function add(a, b) {
-  return a + b;
+function add(num1, num2) {
+  return num1 + num2;
 }
 
-function subtract(a, b) {
-  return a - b;
+function subtract(num1, num2) {
+  return num1 - num2;
 }
 
-function multiply(a, b) {
-  return a * b;
+function multiply(num1, num2) {
+  return num1 * num2;
 }
 
-function divide(a, b) {
-  return a / b;
+function divide(num1, num2) {
+  return num1 / num2;
 }
 
-function operate(expression){
-  // Separate into an array of number and signs
-  // Loop through the array or map it to the functions
-  // Figure out how to use BODMAS
+function operate(operator, num1, num2) {
+  if (operator === "+") {
+    return add(num1, num2);
+  } else if (operator === "-") {
+    return subtract(num1, num2);
+  } else if (operator === "*") {
+    return multiply(num1, num2);
+  } else if (operator === "/") {
+    return divide(num1, num2);
+  }
 }
