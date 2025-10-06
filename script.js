@@ -50,15 +50,18 @@ divideButton.addEventListener("click", autoCalculate);
 equalButton.addEventListener("click", calculate);
 
 clearButton.addEventListener("click", clearInput);
-allClearButton.addEventListener("click", clearOutput);
+clearButton.addEventListener("dblclick", clearOutput);
+
 allClearButton.addEventListener("click", clearInput);
+allClearButton.addEventListener("click", clearOutput);
 
 let calculatorResult = null,
   num1 = null,
   num2 = null,
   operator = null,
   newOperator = null,
-  autoCalculated = false;
+  autoCalculated = false,
+  calculated = false;
 
 function add(num1, num2) {
   return num1 + num2;
@@ -113,9 +116,13 @@ function calculate() {
   calculatorOutput.textContent = calculatorResult;
 
   updateInput();
+
+  calculated = true;
 }
 
 function autoCalculate() {
+  calculated = false;
+
   autoCalculated = true;
 
   sparse(calculatorInput.value);
@@ -133,9 +140,9 @@ function modifyInput(digit) {
       ["+", "-", "*", "/"].includes(lastChar):
       return;
 
-    case calculatorInput.value === "0" &&
-      ["+", "-", "*", "/"].includes(digit):
+    case calculatorInput.value === "0" && ["+", "-", "*", "/"].includes(digit):
       return;
+
   }
 
   switch (true) {
@@ -146,6 +153,12 @@ function modifyInput(digit) {
     case calculatorInput.value === "0" && digit !== ".":
       calculatorInput.value = "";
       calculatorInput.value += digit;
+      break;
+    case calculated === true && !["+", "-", "*", "/"].includes(lastChar) :
+      calculatorInput.value = "";
+      calculatorInput.value += digit;
+
+      calculated = false;
       break;
     default:
       calculatorInput.value += digit;
