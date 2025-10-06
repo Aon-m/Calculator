@@ -112,7 +112,10 @@ function calculate() {
 
   if (num1 === null || num2 === null) return;
 
+  if (dividedByZero()) return;
+
   calculatorResult = operate(operator, num1, num2);
+  calculatorResult = Math.round(calculatorResult * 1e12) / 1e12;
   calculatorOutput.textContent = calculatorResult;
 
   updateInput();
@@ -143,6 +146,8 @@ function modifyInput(digit) {
     case calculatorInput.value === "0" && ["+", "-", "*", "/"].includes(digit):
       return;
 
+    case calculatorInput.value.split("").length > 19:
+      return;
   }
 
   switch (true) {
@@ -154,7 +159,7 @@ function modifyInput(digit) {
       calculatorInput.value = "";
       calculatorInput.value += digit;
       break;
-    case calculated === true && !["+", "-", "*", "/"].includes(lastChar) :
+    case calculated === true && !["+", "-", "*", "/"].includes(lastChar):
       calculatorInput.value = "";
       calculatorInput.value += digit;
 
@@ -196,4 +201,17 @@ function updateInput() {
 
   autoCalculated = false;
   operator = null;
+}
+
+function dividedByZero() {
+  if (num2 === 0 && operator === "/") {
+    calculatorInput.value = "Wanna fight?!";
+    calculatorOutput.textContent = "Tryna crash me?!";
+
+    calculated = true;
+
+    return true;
+  }
+
+  return false;
 }
