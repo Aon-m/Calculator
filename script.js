@@ -2,9 +2,9 @@ const calculatorInput = document.querySelector(".calculator__input");
 const calculatorOutput = document.querySelector(".calculator__output");
 
 const clearButton = document.querySelector("#clear");
+const allClearButton = document.querySelector("#all-clear");
 const deleteButton = document.querySelector("#delete");
-const bracketLeftButton = document.querySelector("#bracket-left");
-const bracketRightButton = document.querySelector("#bracket-right");
+const addButton = document.querySelector("#add");
 
 const sevenButton = document.querySelector("#seven");
 const eightButton = document.querySelector("#eight");
@@ -23,7 +23,6 @@ const subtractButton = document.querySelector("#subtract");
 
 const zeroButton = document.querySelector("#zero");
 const decimalButton = document.querySelector("#decimal");
-const addButton = document.querySelector("#add");
 const equalButton = document.querySelector("#equal");
 
 zeroButton.addEventListener("click", () => modifyInput("0"));
@@ -38,9 +37,6 @@ eightButton.addEventListener("click", () => modifyInput("8"));
 nineButton.addEventListener("click", () => modifyInput("9"));
 decimalButton.addEventListener("click", () => modifyInput("."));
 
-bracketLeftButton.addEventListener("click", () => modifyInput("("));
-bracketRightButton.addEventListener("click", () => modifyInput(")"));
-
 addButton.addEventListener("click", () => modifyInput("+"));
 subtractButton.addEventListener("click", () => modifyInput("-"));
 multiplyButton.addEventListener("click", () => modifyInput("*"));
@@ -54,7 +50,8 @@ divideButton.addEventListener("click", autoCalculate);
 equalButton.addEventListener("click", calculate);
 
 clearButton.addEventListener("click", clearInput);
-clearButton.addEventListener("dblclick", clearOutput);
+allClearButton.addEventListener("click", clearOutput);
+allClearButton.addEventListener("click", clearInput);
 
 let calculatorResult = null,
   num1 = null,
@@ -132,15 +129,12 @@ function modifyInput(digit) {
   let lastChar = calculatorInput.value.split(" ").join("").slice(-1);
 
   switch (true) {
-    case ["+", "-", "*", "/", ")"].includes(digit) &&
+    case ["+", "-", "*", "/"].includes(digit) &&
       ["+", "-", "*", "/"].includes(lastChar):
       return;
 
-    case digit === ")" && lastChar !== "(":
-      return;
-
     case calculatorInput.value === "0" &&
-      [")", "+", "-", "*", "/"].includes(digit):
+      ["+", "-", "*", "/"].includes(digit):
       return;
   }
 
