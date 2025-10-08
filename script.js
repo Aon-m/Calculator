@@ -55,13 +55,16 @@ clearButton.addEventListener("dblclick", clearOutput);
 allClearButton.addEventListener("click", clearInput);
 allClearButton.addEventListener("click", clearOutput);
 
+deleteButton.addEventListener("click", deleteLastChar);
+
 let calculatorResult = null,
   num1 = null,
   num2 = null,
   operator = null,
   newOperator = null,
   autoCalculated = false,
-  calculated = false;
+  calculated = false,
+  lastChar = null;
 
 function add(num1, num2) {
   return num1 + num2;
@@ -76,6 +79,16 @@ function multiply(num1, num2) {
 }
 
 function divide(num1, num2) {
+  if (num2 === 0) {
+    clearInput();
+
+    calculatorInput.value = "Tryna crash me?!";
+
+    calculated = true;
+
+    return null;
+  }
+
   return num1 / num2;
 }
 
@@ -99,8 +112,6 @@ function clearInput() {
   num1 = null;
   num2 = null;
   operator = null;
-
-  clickedOperator = 0;
 }
 
 function clearOutput() {
@@ -112,9 +123,11 @@ function calculate() {
 
   if (num1 === null || num2 === null) return;
 
-  if (dividedByZero()) return;
-
   calculatorResult = operate(operator, num1, num2);
+
+  if (calculatorResult === null) return;
+  if (isNaN(num1)) return;
+
   calculatorResult = Math.round(calculatorResult * 1e12) / 1e12;
   calculatorOutput.textContent = calculatorResult;
 
@@ -136,17 +149,23 @@ function autoCalculate() {
 }
 
 function modifyInput(digit) {
-  let lastChar = calculatorInput.value.split(" ").join("").slice(-1);
+  let lastChar = calculatorInput.value.split(" ").join("").slice(-1),
+    parts = calculatorInput.value.split(/[\+\-\*\/]/),
+    lastPart = parts[parts.length - 1];
 
   switch (true) {
     case ["+", "-", "*", "/"].includes(digit) &&
       ["+", "-", "*", "/"].includes(lastChar):
+      return;
+    case digit === "." && lastChar === ".":
       return;
 
     case calculatorInput.value === "0" && ["+", "-", "*", "/"].includes(digit):
       return;
 
     case calculatorInput.value.split("").length > 19:
+      return;
+    case digit === "." && lastPart.includes("."):
       return;
   }
 
@@ -203,15 +222,23 @@ function updateInput() {
   operator = null;
 }
 
-function dividedByZero() {
-  if (num2 === 0 && operator === "/") {
-    calculatorInput.value = "Wanna fight?!";
-    calculatorOutput.textContent = "Tryna crash me?!";
+function deleteLastChar() {
+  let lastChar = calculatorInput.value.split(" ").join("").slice(-1);
 
-    calculated = true;
-
-    return true;
+  if (calculatorInput.value.length <= 1 || calculatorInput.value === "0") {
+    calculatorInput.value = "0";
+    return;
   }
 
-  return false;
+  if (["+", "-", "*", "/"].includes(lastChar)) {
+    calculatorInput.value = calculatorInput.value
+      .split("")
+      .slice(0, -3)
+      .join("");
+  } else {
+    calculatorInput.value = calculatorInput.value
+      .split("")
+      .slice(0, -1)
+      .join("");
+  }
 }

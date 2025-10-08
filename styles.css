@@ -65,7 +65,7 @@ body {
   font-size: clamp(1rem, calc(1rem + 1vw), 1.5rem);
   text-align: right;
 
-  cursor: auto;
+  cursor: default;
 }
 
 .calculator__input:focus {
@@ -82,6 +82,8 @@ body {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0.7rem;
+
+  width: 100%;
 }
 
 .calculator__button {
