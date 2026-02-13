@@ -29,7 +29,7 @@ class CalculatorController {
 
     switch (true) {
       case valueType === "operator" && this.lastInputType === "operator":
-        break;
+        return;
       case ["+", "-", "×", "÷"].includes(value) &&
         ["+", "-", "×", "÷"].includes(lastChar):
         return;
