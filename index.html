@@ -1,11 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Link Assets -->
     <link rel="icon" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Link Files -->
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
+
     <title>Calculator</title>
   </head>
   <body>
@@ -17,29 +28,29 @@
         </div>
 
         <div class="calculator__buttons">
-          <button class="calculator__button" id="clear">C</button>
-          <button class="calculator__button" id="all-clear">AC</button>
-          <button class="calculator__button" id="delete">⌫</button>
-          <button class="calculator__button" id="add">+</button>
+          <button class="calculator__button calculator__button--clear" id="clear">C</button>
+          <button class="calculator__button calculator__button--all-clear" id="all-clear">AC</button>
+          <button class="calculator__button calculator__button--delete" id="delete">⌫</button>
+          <button class="calculator__button calculator__button--operator" id="add">+</button>
 
-          <button class="calculator__button" id="seven">7</button>
-          <button class="calculator__button" id="eight">8</button>
-          <button class="calculator__button" id="nine">9</button>
-          <button class="calculator__button" id="divide">÷</button>
+          <button class="calculator__button calculator__button--number" id="seven">7</button>
+          <button class="calculator__button calculator__button--number" id="eight">8</button>
+          <button class="calculator__button calculator__button--number" id="nine">9</button>
+          <button class="calculator__button calculator__button--operator" id="divide">÷</button>
 
-          <button class="calculator__button" id="four">4</button>
-          <button class="calculator__button" id="five">5</button>
-          <button class="calculator__button" id="six">6</button>
-          <button class="calculator__button" id="multiply">×</button>
+          <button class="calculator__button calculator__button--number" id="four">4</button>
+          <button class="calculator__button calculator__button--number" id="five">5</button>
+          <button class="calculator__button calculator__button--number" id="six">6</button>
+          <button class="calculator__button calculator__button--operator" id="multiply">×</button>
 
-          <button class="calculator__button" id="one">1</button>
-          <button class="calculator__button" id="two">2</button>
-          <button class="calculator__button" id="three">3</button>
-          <button class="calculator__button" id="subtract">-</button>
+          <button class="calculator__button calculator__button--number" id="one">1</button>
+          <button class="calculator__button calculator__button--number" id="two">2</button>
+          <button class="calculator__button calculator__button--number" id="three">3</button>
+          <button class="calculator__button calculator__button--operator" id="subtract">-</button>
 
-          <button class="calculator__button" id="zero">0</button>
-          <button class="calculator__button" id="decimal">.</button>
-          <button class="calculator__button" id="equal">=</button>
+          <button class="calculator__button calculator__button--number" id="zero">0</button>
+          <button class="calculator__button calculator__button--number" id="decimal">.</button>
+          <button class="calculator__button calculator__button--equal" id="equal">=</button>
         </div>
       </div>
     </article>

@@ -1,14 +1,19 @@
 :root {
   --color-primary: hsl(0, 0%, 16%);
   --color-secondary: hsl(206, 24%, 87%);
-  --color-accent-primary: hsl(37, 100%, 54%);
-  --color-accent-secondary: hsl(6, 78%, 57%);
 
   --size-border-radius--small: 0.5rem;
   --size-border-radius--medium: 1rem;
   --size-border-radius--large: 2rem;
 
   --color-box-shadow: rgba(0, 0, 0, 0.945);
+
+  --color-accent-5: hsl(0, 0%, 31%);
+  --color-accent-4: hsla(0, 0%, 67%, 0.687);
+  --color-accent-3: hsl(42, 67%, 43%);
+  --color-accent-2: hsl(37, 77%, 51%);
+  --color-accent-1: hsl(6, 100%, 62%);
+  --color-accent-0: hsl(6, 61%, 53%);
 }
 
 *,
@@ -17,8 +22,6 @@
   box-sizing: border-box;
   padding: 0;
   margin: 0;
-
-  font-family: sans-serif;
 }
 
 body,
@@ -42,7 +45,6 @@ body {
 
   padding: clamp(1rem, calc(0.5rem + 1vw), 1.2rem);
   gap: 1rem;
-
   aspect-ratio: 1 / 1.7;
 }
 
@@ -50,13 +52,10 @@ body {
   background: var(--color-secondary);
   width: 100%;
   height: 25%;
-
   border: none;
   border-radius: var(--size-border-radius--medium);
   box-shadow: 0 0 10px var(--color-box-shadow) inset;
-
-  padding: 0.5rem;
-
+  padding: 5% 0.5rem;
   text-align: right;
 }
 
@@ -64,9 +63,10 @@ body {
   background: none;
   border: none;
 
-  font-size: clamp(1rem, calc(1rem + 1vw), 1.5rem);
+  font-family: "Orbitron";
+  font-weight: 400;
+  font-size: 100%;
   text-align: right;
-
   cursor: default;
 }
 
@@ -75,14 +75,16 @@ body {
 }
 
 .calculator__output {
-  font-size: clamp(1.2rem, calc(1rem + 2vw), 2rem);
+  font-size: clamp(3rem, calc(3rem + 1vw), 10rem);
+  font-family: "Orbitron";
+  font-weight: 600;
   text-align: right;
-  color: var(--color-accent-secondary);
+  color: var(--color-accent-1);
 }
 
 .calculator__buttons {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, clamp(3rem, calc(3rem + 1vw), 10rem));
   gap: 0.7rem;
 
   width: 100%;
@@ -93,12 +95,13 @@ body {
   border: none;
   border-radius: 50%;
   box-shadow: 2px 2px 5px var(--color-box-shadow);
+  width: 100%;
 
   color: var(--color-secondary);
-  padding: 1rem;
-
-  font-size: clamp(1rem, calc(1rem + 0.5vw), 2rem);
-  font-weight: bold;
+  font-size: 100%;
+  font-family: "Orbitron";
+  font-weight: 600;
+  aspect-ratio: 1 / 1;
 
   cursor: pointer;
 }
@@ -113,7 +116,29 @@ body {
   transform: scale(1);
 }
 
-#equal {
+.calculator__button--equal {
   grid-column: span 2;
   border-radius: 100rem;
+  background: var(--color-accent-4);
+  aspect-ratio: auto;
+}
+
+.calculator__button--operator {
+  background: var(--color-accent-1);
+}
+
+.calculator__button--delete {
+  background: var(--color-accent-0);
+}
+
+.calculator__button--number {
+  background: var(--color-accent-2);
+}
+
+.calculator__button--all-clear {
+  background: var(--color-accent-5);
+}
+
+.calculator__button--clear {
+  background: var(--color-accent-3);
 }
