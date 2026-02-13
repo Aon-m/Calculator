@@ -43,8 +43,10 @@ body {
   border-radius: var(--size-border-radius--large);
   box-shadow: 5px 5px 20px var(--color-box-shadow);
 
+  overflow: hidden;
   padding: clamp(1rem, calc(0.5rem + 1vw), 1.2rem);
   gap: 1rem;
+  width: clamp(15rem, calc(15rem + 10vw), 25rem);
   aspect-ratio: 1 / 1.7;
 }
 
@@ -55,8 +57,10 @@ body {
   border: none;
   border-radius: var(--size-border-radius--medium);
   box-shadow: 0 0 10px var(--color-box-shadow) inset;
-  padding: 5% 0.5rem;
+  padding: 1rem 0.5rem;
   text-align: right;
+  display: flex;
+  flex-direction: column;
 }
 
 .calculator__input {
@@ -67,6 +71,7 @@ body {
   font-weight: 400;
   font-size: 100%;
   text-align: right;
+  overflow-x: auto;
   cursor: default;
 }
 
@@ -75,23 +80,33 @@ body {
 }
 
 .calculator__output {
-  font-size: clamp(3rem, calc(3rem + 1vw), 10rem);
+  background: none;
+  border: none;
+
+  font-size: clamp(2rem, calc(2rem + 1vw), 10rem);
   font-family: "Orbitron";
   font-weight: 600;
   text-align: right;
+  width: 100%;
   color: var(--color-accent-1);
+  overflow-y: hidden;
+  overflow-x: auto;
+  scrollbar-width: none;
+  cursor: default;
+}
+
+.calculator__output:focus {
+  outline: none;
 }
 
 .calculator__buttons {
   display: grid;
-  grid-template-columns: repeat(4, clamp(3rem, calc(3rem + 1vw), 10rem));
+  grid-template-columns: repeat(4, clamp(3rem, calc(3rem + 2vw), 5rem));
   gap: 0.7rem;
-
-  width: 100%;
+  height: 75%;
 }
 
 .calculator__button {
-  background: var(--color-accent-primary);
   border: none;
   border-radius: 50%;
   box-shadow: 2px 2px 5px var(--color-box-shadow);
@@ -120,7 +135,7 @@ body {
   grid-column: span 2;
   border-radius: 100rem;
   background: var(--color-accent-4);
-  aspect-ratio: auto;
+  aspect-ratio: 2 / 1;
 }
 
 .calculator__button--operator {
